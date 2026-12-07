@@ -189,14 +189,27 @@ footer:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;backg
 
  // video: cuộn tới thì phóng nhẹ (vẫn chừa lề, bo góc) + tự phát; rời đi thì thu nhỏ + tạm dừng
  const v=document.getElementById('v'),vf=document.getElementById('vf'),sec=document.getElementById('video'),snd=document.getElementById('snd');
- let user=false,playing=false;
- const setSound=on=>{v.muted=!on;vf.classList.toggle('muted',!on)};
- const start=()=>{if(playing)return;playing=true;vf.classList.add('on');v.controls=true;const p=v.play();if(p)p.catch(()=>{setSound(false);v.play().catch(()=>{})})};
+ let user=false,playing=false,autoMuted=false;
+ // trình duyệt chỉ cho phát có tiếng sau khi người xem đã bấm/chạm/gõ phím trên trang (cuộn không tính)
+ const act=()=>user||!!(navigator.userActivation&&navigator.userActivation.hasBeenActive);
+ const ui=()=>vf.classList.toggle('muted',v.muted);
+ const mute=()=>{autoMuted=true;v.muted=true;ui()};
+ const unmute=()=>{autoMuted=false;v.muted=false;ui()};
+ const start=()=>{
+  if(playing)return;playing=true;vf.classList.add('on');v.controls=true;
+  if(act()&&(autoMuted||!v.muted))unmute();else if(!act())mute();
+  const p=v.play();if(p)p.catch(()=>{mute();v.play().catch(()=>{playing=false})});
+ };
  const stop=()=>{if(!playing)return;playing=false;v.pause()};
- document.getElementById('pb').onclick=()=>{user=true;setSound(true);start()};
- snd.onclick=e=>{e.stopPropagation();user=true;setSound(true)};
- v.addEventListener('pause',()=>{playing=false});v.addEventListener('play',()=>{playing=true;vf.classList.add('on')});
- ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{user=true},{once:true,passive:true}));
+ document.getElementById('pb').onclick=()=>{user=true;unmute();start()};
+ snd.onclick=e=>{e.stopPropagation();user=true;unmute();if(v.paused)v.play().catch(()=>{})};
+ v.addEventListener('pause',()=>{playing=false});
+ v.addEventListener('play',()=>{playing=true;vf.classList.add('on')});
+ v.addEventListener('volumechange',()=>{if(!v.muted)autoMuted=false;ui()});
+ // chạm vào video lúc đang phát không tiếng: chỉ bật tiếng, không tạm dừng
+ v.addEventListener('click',e=>{if(playing&&autoMuted){e.preventDefault();user=true;unmute()}},true);
+ // lần đầu người xem bấm/chạm/gõ phím bất kỳ đâu: video đang tự phát không tiếng sẽ bật tiếng luôn
+ ['click','keydown','touchend'].forEach(t=>addEventListener(t,e=>{if(e.target===v)return;user=true;if(playing&&autoMuted)unmute()},{passive:true,capture:true}));
  let S=1,R=1,zc=1,tgt=1,raf=0,W=0,H=0;
  function measure(){
   W=vf.offsetWidth;H=vf.offsetHeight;const sm=innerWidth<761,pad=sm?12:28;
@@ -210,7 +223,7 @@ footer:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;backg
   const d=Math.min(1,Math.abs(c-h/2)/(h*.62));
   const p=scrollY<=40?0:1-d*d*(3-2*d); // smoothstep
   tgt=R+(S-R)*p;
-  if(p>.72){if(!user)setSound(false);start()}
+  if(p>.72)start();
   else if(p<.32)stop();
   if(!raf)raf=requestAnimationFrame(loop);
  }
