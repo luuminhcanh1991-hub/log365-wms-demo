@@ -6,7 +6,7 @@
 <title>Thiết kế giao diện · Log365 WMS</title>
 <meta name="description" content="Thiết kế giao diện Log365 WMS: dashboard, video và tài liệu.">
 <meta property="og:title" content="Thiết kế giao diện · Log365 WMS">
-<meta property="og:image" content="assets/cover.jpg">
+<meta property="og:image" content="assets/poster-video.jpg">
 <link rel="icon" href="assets/logo-mark.svg">
 <link rel="preload" href="assets/tl/01.webp" as="image">
 <link rel="stylesheet" href="assets/fonts/400.css"><link rel="stylesheet" href="assets/fonts/500.css"><link rel="stylesheet" href="assets/fonts/600.css"><link rel="stylesheet" href="assets/fonts/700.css">
@@ -43,7 +43,7 @@ h1 span:nth-child(2){animation-delay:.44s;background:linear-gradient(100deg,var(
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* 3 lối vào */
-.go{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1080px;margin:clamp(34px,6vh,52px) auto 0}
+.go{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:640px;margin:clamp(34px,6vh,52px) auto 0}
 .go a{position:relative;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(15,26,20,.08);text-align:left;overflow:hidden;opacity:0;animation:up .9s var(--e) forwards;transition:transform .35s var(--e),box-shadow .35s var(--e),border-color .35s}
 .go a:nth-child(1){animation-delay:.62s}.go a:nth-child(2){animation-delay:.72s}.go a:nth-child(3){animation-delay:.82s}.go a:nth-child(4){animation-delay:.92s}
 .go a:before{content:"";position:absolute;inset:0;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(15,167,101,.14),transparent 60%);opacity:0;transition:opacity .3s}
@@ -62,15 +62,14 @@ section.blk{margin-top:clamp(56px,9vh,96px);scroll-margin-top:24px}
 .hd h2{margin:0;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.02em;font-weight:700}
 .hd a{font-size:13.5px;font-weight:600;color:var(--g);white-space:nowrap}
 .hd a:hover{text-decoration:underline}
-.frame{position:relative;border-radius:20px;overflow:hidden;background:#0E1A13;box-shadow:0 0 0 1px rgba(15,26,20,.08),0 50px 100px -50px rgba(14,40,25,.55)}
+.frame{position:relative;border-radius:20px;overflow:hidden;background:#F3F6F4;box-shadow:0 0 0 1px rgba(15,26,20,.08),0 50px 100px -50px rgba(14,40,25,.55)}
 .rv{opacity:0;transform:translateY(40px) scale(.98);transition:opacity 1s var(--e),transform 1.1s var(--e)}
 .rv.in{opacity:1;transform:none}
 
 /* video */
-.vid video{display:block;width:100%;aspect-ratio:16/9;background:#0E1A13}
-.play{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;cursor:pointer;background:linear-gradient(180deg,transparent 55%,rgba(5,20,12,.45));transition:opacity .5s var(--e)}
-.play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.4s var(--e)}
-.play:hover img{transform:scale(1)}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#F3F6F4}
+.play{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;cursor:pointer;background:#F3F6F4;transition:opacity .5s var(--e)}
+.play img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#F3F6F4}
 .play span{position:relative;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);color:var(--g);box-shadow:0 20px 50px -10px rgba(0,0,0,.45);transition:transform .4s var(--e)}
 .play span:before{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:ring 2.2s var(--e) infinite}
 .play:hover span{transform:scale(1.08)}
@@ -106,7 +105,6 @@ section.blk{margin-top:clamp(56px,9vh,96px);scroll-margin-top:24px}
 footer{margin-top:64px;text-align:center;font-size:12.5px;color:#8A968F}
 footer img{height:18px;opacity:.55;display:block;margin:0 auto 8px}
 
-@media (max-width:1020px){.go{grid-template-columns:repeat(2,1fr);max-width:640px}}
 @media (max-width:760px){
  .go{grid-template-columns:1fr;max-width:420px}
  .nav{opacity:1;width:38px;height:38px;margin-top:-19px}.nav.p{left:8px}.nav.n{right:8px}
@@ -128,16 +126,14 @@ footer img{height:18px;opacity:.55;display:block;margin:0 auto 8px}
   <nav class="go">
    <a href="https://log365-demo.rf.gd/" target="_blank" rel="noopener"><i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></i><span><b>Web Log365</b><small>Trang giới thiệu</small></span><em>↗</em></a>
    <a href="prototype/" target="_blank" rel="noopener"><i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></i><span><b>Dashboard</b><small>Prototype tương tác</small></span><em>↗</em></a>
-   <a href="#video"><i><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></i><span><b>Video</b><small>Bản đầy đủ · 2K</small></span><em>↓</em></a>
-   <a href="#tai-lieu"><i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></i><span><b>Tài liệu</b><small>14 trang · xem ngay</small></span><em>↓</em></a>
   </nav>
  </header>
 
  <section class="blk" id="video">
   <div class="hd"><h2>Video</h2></div>
   <div class="frame vid rv" id="vf">
-   <video id="v" controls playsinline preload="metadata" src="video/log365-wms-day-du.mp4"></video>
-   <button class="play" id="pb" aria-label="Phát video"><img src="assets/cover.jpg" alt=""><span><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>
+   <video id="v" controls playsinline preload="metadata" poster="assets/poster-video.jpg" src="video/log365-wms-day-du.mp4"></video>
+   <button class="play" id="pb" aria-label="Phát video"><img src="assets/poster-video.jpg" alt=""><span><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>
   </div>
  </section>
 
