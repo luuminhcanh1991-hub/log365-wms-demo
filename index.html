@@ -102,8 +102,15 @@ section.blk{margin-top:clamp(56px,9vh,96px);scroll-margin-top:24px}
 .doc:fullscreen{display:flex;flex-direction:column;border-radius:0}
 .doc:fullscreen .stage{flex:1;aspect-ratio:auto}
 
-footer{margin-top:64px;text-align:center;font-size:12.5px;color:#8A968F}
-footer img{height:18px;opacity:.55;display:block;margin:0 auto 8px}
+footer{position:relative;margin-top:72px;white-space:nowrap;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:13px;color:var(--mut)}
+footer:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,117,59,.45) 20%,rgba(15,26,20,.12) 60%,transparent)}
+.fb{display:inline-flex;align-items:center;letter-spacing:-.005em}
+.fb i{width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:10px;box-shadow:0 0 0 4px rgba(0,117,59,.12)}
+.fb b{color:var(--ink);font-weight:600}.fb em{font-style:normal;font-weight:600;color:var(--g)}
+.fb small{font-size:12.5px;margin-left:12px;padding-left:12px;border-left:1px solid rgba(15,26,20,.15)}
+.tt{display:inline-flex;align-items:center;gap:6px;font-weight:500;transition:color .25s}
+.tt svg{transition:transform .35s var(--e)}
+.tt:hover{color:var(--g)}.tt:hover svg{transform:translateY(-3px)}
 
 @media (max-width:760px){
  .go{grid-template-columns:1fr;max-width:420px}
@@ -111,6 +118,7 @@ footer img{height:18px;opacity:.55;display:block;margin:0 auto 8px}
  .thumbs button{width:64px}
  .play span{width:68px;height:68px}
  .frame{border-radius:14px}
+ .fb small{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}}
 </style>
@@ -153,7 +161,7 @@ footer img{height:18px;opacity:.55;display:block;margin:0 auto 8px}
   </div>
  </section>
 
- <footer><img src="assets/logo.png" alt="">Log365 WMS</footer>
+ <footer><span class="fb"><i></i><b>Log365</b>&nbsp;<em>WMS</em><small>Thiết kế giao diện</small></span><a href="#" class="tt">Lên đầu trang <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></footer>
 </div>
 
 <script>
